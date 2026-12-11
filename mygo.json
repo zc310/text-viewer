@@ -1,0 +1,49 @@
+{
+  "name": "Text Viewer",
+  "slug": "text-viewer",
+  "identifier": "io.github.zc310.text-viewer",
+  "version": "0.0.1",
+  "publisher": "zc310",
+  "license": "Apache-2.0",
+  "icon": "resources/icon.png",
+  "main": ".",
+  "out": "dist",
+  "resources": ["LICENSE", "THIRD-PARTY-LICENSES"],
+  "resourcesExclude": ["icon.svg"],
+  "i18n": {
+    "dir": "locales",
+    "source": "zh-Hans"
+  },
+  "fileAssociations": [
+    {
+      "ext": ["txt", "log"],
+      "name": "Text document",
+      "mimeType": "text/plain",
+      "role": "Editor"
+    },
+    {
+      "ext": ["md", "markdown"],
+      "name": "Markdown document",
+      "mimeType": "text/markdown",
+      "role": "Editor"
+    }
+  ],
+  "linux": {
+    "maintainer": "zc310",
+    "comment": "Lightweight text viewer and editor with syntax highlighting and Chinese encoding support",
+    "categories": ["Utility", "TextEditor"],
+    "webview": false,
+    "command": "text-viewer",
+    "formats": ["deb", "rpm"],
+    "depends": {
+      "deb": ["libgl1", "libfontconfig1", "fonts-noto-cjk"],
+      "rpm": ["libglvnd-glx", "fontconfig", "google-noto-sans-cjk-fonts"]
+    }
+  },
+  "macos": {
+    "minimumSystemVersion": "13.0",
+    "infoPlist": {
+      "LSApplicationCategoryType": "public.app-category.productivity"
+    }
+  }
+}

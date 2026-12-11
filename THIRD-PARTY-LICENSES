@@ -1,0 +1,94 @@
+# 第三方许可清单
+
+本清单依据当前 `go.mod` 的 `require` 块整理：直接依赖 3 个、间接依赖 11 个。
+版本取自 `go.mod`，许可依据各模块在该版本下随源码分发的 LICENSE、COPYING、NOTICE
+及源码文件头；未收录仅由依赖的测试或工具链引入、未列入 `go.mod` 的模块。
+部分间接依赖只用于 MyGo 的构建/打包工具链，不会进入最终应用二进制。
+
+复核方式：
+
+```sh
+go list -m -json all
+# 按模块路径与版本匹配 Dir，读取该目录下的 LICENSE*/COPYING*/NOTICE
+```
+
+`OR` 表示上游允许任选其一；`AND` 或“混合”表示不同文件适用不同许可。
+修改依赖后，必须同步更新本清单。清单仅记录上游声明，不构成法律意见。
+
+## 内置图标
+
+### Lucide / Feather（通过 mygoicons 引入）
+License: ISC；Feather 衍生图标：MIT
+Source: https://github.com/Cyenoch/mygoicons
+图标版本: Lucide 1.2.156
+说明: 仅链接 lucide 集合；未使用的图标和 twemoji 集合由 Go 链接器移除。
+完整声明见下方“Lucide icons”。
+
+## 直接依赖
+
+### github.com/Cyenoch/mygoicons v0.4.1-0.20261207052405-05dbb4b4222b
+License: MIT（项目代码）；ISC 与 MIT（Lucide/Feather 图标）
+Source: https://github.com/Cyenoch/mygoicons
+
+### github.com/egoist/mygo v1.0.0-beta.12
+License: MIT
+Source: https://github.com/egoist/mygo
+
+### golang.org/x/text v0.45.0
+License: BSD-3-Clause
+Source: https://github.com/golang/text
+
+## 间接依赖
+
+### github.com/ProtonMail/go-crypto v1.4.1
+License: BSD-3-Clause
+Source: https://github.com/ProtonMail/go-crypto
+
+### github.com/cloudflare/circl v1.6.2
+License: BSD-3-Clause
+Source: https://github.com/cloudflare/circl
+
+### github.com/ebitengine/purego v0.11.3
+License: Apache-2.0
+Source: https://github.com/ebitengine/purego
+
+### github.com/go-text/typesetting v0.3.5
+License: Unlicense OR BSD-3-Clause
+Source: https://github.com/go-text/typesetting
+
+### github.com/klauspost/compress v1.18.6
+License: BSD-3-Clause（gzhttp 子包为 Apache-2.0）
+Source: https://github.com/klauspost/compress
+
+### github.com/ulikunitz/xz v0.5.15
+License: BSD-3-Clause
+Source: https://github.com/ulikunitz/xz
+
+### go.digitalxero.dev/rpm v0.3.4
+License: MIT
+Source: https://go.digitalxero.dev/rpm
+
+### golang.org/x/crypto v0.59.0
+License: BSD-3-Clause
+Source: https://github.com/golang/crypto
+
+### golang.org/x/image v0.48.0
+License: BSD-3-Clause
+Source: https://github.com/golang/image
+
+### golang.org/x/net v0.63.0
+License: BSD-3-Clause
+Source: https://github.com/golang/net
+
+### golang.org/x/sys v0.50.0
+License: BSD-3-Clause
+Source: https://github.com/golang/sys
+
+## 特别说明
+
+- 本清单只记录第三方组件的版本、许可证类型和来源，不替代完整许可文本。
+- 发布安装包时，应随附实际使用组件的 LICENSE、COPYING 或 NOTICE 文件。
+- 标注为间接依赖的模块中，部分仅用于 MyGo 构建/打包工具链，不进入最终应用二进制；发布应用时应以实际链接结果为准。
+- `github.com/Cyenoch/mygoicons` 的 Lucide/Feather 图标完整声明位于模块源码的 `sources/lucide/LICENSE`。
+- `github.com/go-text/typesetting` 可在 Unlicense 或 BSD-3-Clause 之间择一。
+- `github.com/klauspost/compress` 的 `gzhttp` 子包使用 Apache-2.0，其余主要为 BSD-3-Clause。
