@@ -90,18 +90,25 @@ func TestLiveLocaleSwitchPreservesEditingAndAbout(t *testing.T) {
 	original, cursor := d.state.Buffer.String(), d.state.CursorPos()
 
 	for _, lang := range []struct {
-		tag, open, about, close, unsaved, notice string
+		tag, open, more, about, close, unsaved, notice string
 	}{
-		{"en", "Open", "About", "Close", "Unsaved", "Next open: GB2312"},
-		{"zh-Hant", "開啟", "關於", "關閉", "尚未儲存", "下次開啟：GB2312"},
-		{"zh-Hans", "打开", "关于", "关闭", "未保存", "下次打开：GB2312"},
+		{"en", "Open", "More", "About", "Close", "Unsaved", "Next open: GB2312"},
+		{"zh-Hant", "開啟", "更多", "關於", "關閉", "尚未儲存", "下次開啟：GB2312"},
+		{"zh-Hans", "打开", "更多", "关于", "关闭", "未保存", "下次打开：GB2312"},
 	} {
 		tt.SetLocale(lang.tag)
 		if !tt.HasExactText(lang.open) || !tt.HasText(lang.unsaved) || !tt.HasText(lang.notice) {
 			t.Fatalf("%s interface not translated: %q", lang.tag, tt.Texts())
 		}
+		// The toolbar folds its last buttons into More when localized labels no
+		// longer fit, as they may not with another platform's font metrics.
 		if err := tt.Click(lang.about); err != nil {
-			t.Fatal(err)
+			if moreErr := tt.Click(lang.more); moreErr != nil {
+				t.Fatal(err)
+			}
+			if err := tt.ChooseMenuItem(lang.about); err != nil {
+				t.Fatal(err)
+			}
 		}
 		// Localize an already-open dialog as well as a newly-opened one.
 		tt.SetLocale("en")
