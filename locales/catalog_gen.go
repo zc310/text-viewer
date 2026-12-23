@@ -39,7 +39,7 @@ func In(locale string) Messages { return Messages{locale} }
 // Toolbar says "工具栏"
 // in the language the app shows.
 func Toolbar() string {
-	return i18n.Say(func(l string) string { return In(l).Toolbar() })
+	return Catalog.Say("toolbar", nil)
 }
 
 // Toolbar says "工具栏"
@@ -51,7 +51,7 @@ func (msgs Messages) Toolbar() string {
 // Open says "打开"
 // in the language the app shows.
 func Open() string {
-	return i18n.Say(func(l string) string { return In(l).Open() })
+	return Catalog.Say("open", nil)
 }
 
 // Open says "打开"
@@ -63,7 +63,7 @@ func (msgs Messages) Open() string {
 // OpenEncoding says "打开编码"
 // in the language the app shows.
 func OpenEncoding() string {
-	return i18n.Say(func(l string) string { return In(l).OpenEncoding() })
+	return Catalog.Say("openEncoding", nil)
 }
 
 // OpenEncoding says "打开编码"
@@ -75,7 +75,7 @@ func (msgs Messages) OpenEncoding() string {
 // Save says "保存"
 // in the language the app shows.
 func Save() string {
-	return i18n.Say(func(l string) string { return In(l).Save() })
+	return Catalog.Say("save", nil)
 }
 
 // Save says "保存"
@@ -87,7 +87,7 @@ func (msgs Messages) Save() string {
 // SaveAs says "另存为"
 // in the language the app shows.
 func SaveAs() string {
-	return i18n.Say(func(l string) string { return In(l).SaveAs() })
+	return Catalog.Say("saveAs", nil)
 }
 
 // SaveAs says "另存为"
@@ -99,7 +99,7 @@ func (msgs Messages) SaveAs() string {
 // CloseFile says "关闭文件"
 // in the language the app shows.
 func CloseFile() string {
-	return i18n.Say(func(l string) string { return In(l).CloseFile() })
+	return Catalog.Say("closeFile", nil)
 }
 
 // CloseFile says "关闭文件"
@@ -111,7 +111,7 @@ func (msgs Messages) CloseFile() string {
 // CloseFileTooltip says "关闭当前文件（{shortcut}）"
 // in the language the app shows.
 func CloseFileTooltip(shortcut string) string {
-	return i18n.Say(func(l string) string { return In(l).CloseFileTooltip(shortcut) })
+	return Catalog.Say("closeFileTooltip", map[string]any{"shortcut": shortcut})
 }
 
 // CloseFileTooltip says "关闭当前文件（{shortcut}）"
@@ -123,7 +123,7 @@ func (msgs Messages) CloseFileTooltip(shortcut string) string {
 // CloseNamedFile says "关闭 {name}"
 // in the language the app shows.
 func CloseNamedFile(name string) string {
-	return i18n.Say(func(l string) string { return In(l).CloseNamedFile(name) })
+	return Catalog.Say("closeNamedFile", map[string]any{"name": name})
 }
 
 // CloseNamedFile says "关闭 {name}"
@@ -135,7 +135,7 @@ func (msgs Messages) CloseNamedFile(name string) string {
 // OpenFiles says "已打开的文件"
 // in the language the app shows.
 func OpenFiles() string {
-	return i18n.Say(func(l string) string { return In(l).OpenFiles() })
+	return Catalog.Say("openFiles", nil)
 }
 
 // OpenFiles says "已打开的文件"
@@ -147,7 +147,7 @@ func (msgs Messages) OpenFiles() string {
 // Find says "查找"
 // in the language the app shows.
 func Find() string {
-	return i18n.Say(func(l string) string { return In(l).Find() })
+	return Catalog.Say("find", nil)
 }
 
 // Find says "查找"
@@ -159,7 +159,7 @@ func (msgs Messages) Find() string {
 // GoToLine says "跳行"
 // in the language the app shows.
 func GoToLine() string {
-	return i18n.Say(func(l string) string { return In(l).GoToLine() })
+	return Catalog.Say("goToLine", nil)
 }
 
 // GoToLine says "跳行"
@@ -171,7 +171,7 @@ func (msgs Messages) GoToLine() string {
 // Edit says "编辑"
 // in the language the app shows.
 func Edit() string {
-	return i18n.Say(func(l string) string { return In(l).Edit() })
+	return Catalog.Say("edit", nil)
 }
 
 // Edit says "编辑"
@@ -183,7 +183,7 @@ func (msgs Messages) Edit() string {
 // SwitchReadOnly says "切为只读"
 // in the language the app shows.
 func SwitchReadOnly() string {
-	return i18n.Say(func(l string) string { return In(l).SwitchReadOnly() })
+	return Catalog.Say("switchReadOnly", nil)
 }
 
 // SwitchReadOnly says "切为只读"
@@ -195,7 +195,7 @@ func (msgs Messages) SwitchReadOnly() string {
 // ReadOnly says "只读"
 // in the language the app shows.
 func ReadOnly() string {
-	return i18n.Say(func(l string) string { return In(l).ReadOnly() })
+	return Catalog.Say("readOnly", nil)
 }
 
 // ReadOnly says "只读"
@@ -207,7 +207,7 @@ func (msgs Messages) ReadOnly() string {
 // View says "显示"
 // in the language the app shows.
 func View() string {
-	return i18n.Say(func(l string) string { return In(l).View() })
+	return Catalog.Say("view", nil)
 }
 
 // View says "显示"
@@ -219,7 +219,7 @@ func (msgs Messages) View() string {
 // About says "关于"
 // in the language the app shows.
 func About() string {
-	return i18n.Say(func(l string) string { return In(l).About() })
+	return Catalog.Say("about", nil)
 }
 
 // About says "关于"
@@ -231,7 +231,7 @@ func (msgs Messages) About() string {
 // Language says "语言"
 // in the language the app shows.
 func Language() string {
-	return i18n.Say(func(l string) string { return In(l).Language() })
+	return Catalog.Say("language", nil)
 }
 
 // Language says "语言"
@@ -243,7 +243,7 @@ func (msgs Messages) Language() string {
 // System says "跟随系统"
 // in the language the app shows.
 func System() string {
-	return i18n.Say(func(l string) string { return In(l).System() })
+	return Catalog.Say("system", nil)
 }
 
 // System says "跟随系统"
@@ -255,7 +255,7 @@ func (msgs Messages) System() string {
 // Light says "浅色"
 // in the language the app shows.
 func Light() string {
-	return i18n.Say(func(l string) string { return In(l).Light() })
+	return Catalog.Say("light", nil)
 }
 
 // Light says "浅色"
@@ -267,7 +267,7 @@ func (msgs Messages) Light() string {
 // Dark says "深色"
 // in the language the app shows.
 func Dark() string {
-	return i18n.Say(func(l string) string { return In(l).Dark() })
+	return Catalog.Say("dark", nil)
 }
 
 // Dark says "深色"
@@ -279,7 +279,7 @@ func (msgs Messages) Dark() string {
 // OpenTooltip says "打开文件（{shortcut}）"
 // in the language the app shows.
 func OpenTooltip(shortcut string) string {
-	return i18n.Say(func(l string) string { return In(l).OpenTooltip(shortcut) })
+	return Catalog.Say("openTooltip", map[string]any{"shortcut": shortcut})
 }
 
 // OpenTooltip says "打开文件（{shortcut}）"
@@ -291,7 +291,7 @@ func (msgs Messages) OpenTooltip(shortcut string) string {
 // SaveTooltip says "保存（{shortcut}）"
 // in the language the app shows.
 func SaveTooltip(shortcut string) string {
-	return i18n.Say(func(l string) string { return In(l).SaveTooltip(shortcut) })
+	return Catalog.Say("saveTooltip", map[string]any{"shortcut": shortcut})
 }
 
 // SaveTooltip says "保存（{shortcut}）"
@@ -303,7 +303,7 @@ func (msgs Messages) SaveTooltip(shortcut string) string {
 // EditTooltip says "切换编辑（{shortcut}）"
 // in the language the app shows.
 func EditTooltip(shortcut string) string {
-	return i18n.Say(func(l string) string { return In(l).EditTooltip(shortcut) })
+	return Catalog.Say("editTooltip", map[string]any{"shortcut": shortcut})
 }
 
 // EditTooltip says "切换编辑（{shortcut}）"
@@ -315,7 +315,7 @@ func (msgs Messages) EditTooltip(shortcut string) string {
 // NoFile says "未打开文件"
 // in the language the app shows.
 func NoFile() string {
-	return i18n.Say(func(l string) string { return In(l).NoFile() })
+	return Catalog.Say("noFile", nil)
 }
 
 // NoFile says "未打开文件"
@@ -327,7 +327,7 @@ func (msgs Messages) NoFile() string {
 // Unsaved says "未保存"
 // in the language the app shows.
 func Unsaved() string {
-	return i18n.Say(func(l string) string { return In(l).Unsaved() })
+	return Catalog.Say("unsaved", nil)
 }
 
 // Unsaved says "未保存"
@@ -339,7 +339,7 @@ func (msgs Messages) Unsaved() string {
 // Processing says "处理中…"
 // in the language the app shows.
 func Processing() string {
-	return i18n.Say(func(l string) string { return In(l).Processing() })
+	return Catalog.Say("processing", nil)
 }
 
 // Processing says "处理中…"
@@ -351,7 +351,7 @@ func (msgs Messages) Processing() string {
 // Guessed says "（推测）"
 // in the language the app shows.
 func Guessed() string {
-	return i18n.Say(func(l string) string { return In(l).Guessed() })
+	return Catalog.Say("guessed", nil)
 }
 
 // Guessed says "（推测）"
@@ -363,7 +363,7 @@ func (msgs Messages) Guessed() string {
 // FileEncoding says "文件编码"
 // in the language the app shows.
 func FileEncoding() string {
-	return i18n.Say(func(l string) string { return In(l).FileEncoding() })
+	return Catalog.Say("fileEncoding", nil)
 }
 
 // FileEncoding says "文件编码"
@@ -375,7 +375,7 @@ func (msgs Messages) FileEncoding() string {
 // MixedEndings says "混合换行"
 // in the language the app shows.
 func MixedEndings() string {
-	return i18n.Say(func(l string) string { return In(l).MixedEndings() })
+	return Catalog.Say("mixedEndings", nil)
 }
 
 // MixedEndings says "混合换行"
@@ -387,7 +387,7 @@ func (msgs Messages) MixedEndings() string {
 // PlainText says "纯文本"
 // in the language the app shows.
 func PlainText() string {
-	return i18n.Say(func(l string) string { return In(l).PlainText() })
+	return Catalog.Say("plainText", nil)
 }
 
 // PlainText says "纯文本"
@@ -399,7 +399,7 @@ func (msgs Messages) PlainText() string {
 // DocumentStats says "{language} · {count} 行"
 // in the language the app shows.
 func DocumentStats(count int, language string) string {
-	return i18n.Say(func(l string) string { return In(l).DocumentStats(count, language) })
+	return Catalog.Say("documentStats", map[string]any{"count": count, "language": language})
 }
 
 // DocumentStats says "{language} · {count} 行"
@@ -411,7 +411,7 @@ func (msgs Messages) DocumentStats(count int, language string) string {
 // CursorPosition says "第 {line} 行，第 {column} 列"
 // in the language the app shows.
 func CursorPosition(line string, column string) string {
-	return i18n.Say(func(l string) string { return In(l).CursorPosition(line, column) })
+	return Catalog.Say("cursorPosition", map[string]any{"line": line, "column": column})
 }
 
 // CursorPosition says "第 {line} 行，第 {column} 列"
@@ -423,7 +423,7 @@ func (msgs Messages) CursorPosition(line string, column string) string {
 // SoftWrap says "自动换行"
 // in the language the app shows.
 func SoftWrap() string {
-	return i18n.Say(func(l string) string { return In(l).SoftWrap() })
+	return Catalog.Say("softWrap", nil)
 }
 
 // SoftWrap says "自动换行"
@@ -435,7 +435,7 @@ func (msgs Messages) SoftWrap() string {
 // ZoomIn says "放大字号"
 // in the language the app shows.
 func ZoomIn() string {
-	return i18n.Say(func(l string) string { return In(l).ZoomIn() })
+	return Catalog.Say("zoomIn", nil)
 }
 
 // ZoomIn says "放大字号"
@@ -447,7 +447,7 @@ func (msgs Messages) ZoomIn() string {
 // ZoomOut says "缩小字号"
 // in the language the app shows.
 func ZoomOut() string {
-	return i18n.Say(func(l string) string { return In(l).ZoomOut() })
+	return Catalog.Say("zoomOut", nil)
 }
 
 // ZoomOut says "缩小字号"
@@ -459,7 +459,7 @@ func (msgs Messages) ZoomOut() string {
 // ResetZoom says "重置字号"
 // in the language the app shows.
 func ResetZoom() string {
-	return i18n.Say(func(l string) string { return In(l).ResetZoom() })
+	return Catalog.Say("resetZoom", nil)
 }
 
 // ResetZoom says "重置字号"
@@ -471,7 +471,7 @@ func (msgs Messages) ResetZoom() string {
 // AutoDetect says "自动识别"
 // in the language the app shows.
 func AutoDetect() string {
-	return i18n.Say(func(l string) string { return In(l).AutoDetect() })
+	return Catalog.Say("autoDetect", nil)
 }
 
 // AutoDetect says "自动识别"
@@ -483,7 +483,7 @@ func (msgs Messages) AutoDetect() string {
 // NextOpenAuto says "下次打开：自动识别编码"
 // in the language the app shows.
 func NextOpenAuto() string {
-	return i18n.Say(func(l string) string { return In(l).NextOpenAuto() })
+	return Catalog.Say("nextOpenAuto", nil)
 }
 
 // NextOpenAuto says "下次打开：自动识别编码"
@@ -495,7 +495,7 @@ func (msgs Messages) NextOpenAuto() string {
 // NextOpenEncoding says "下次打开：{encoding}"
 // in the language the app shows.
 func NextOpenEncoding(encoding string) string {
-	return i18n.Say(func(l string) string { return In(l).NextOpenEncoding(encoding) })
+	return Catalog.Say("nextOpenEncoding", map[string]any{"encoding": encoding})
 }
 
 // NextOpenEncoding says "下次打开：{encoding}"
@@ -507,7 +507,7 @@ func (msgs Messages) NextOpenEncoding(encoding string) string {
 // ReopenEncoding says "以此编码重新打开"
 // in the language the app shows.
 func ReopenEncoding() string {
-	return i18n.Say(func(l string) string { return In(l).ReopenEncoding() })
+	return Catalog.Say("reopenEncoding", nil)
 }
 
 // ReopenEncoding says "以此编码重新打开"
@@ -519,7 +519,7 @@ func (msgs Messages) ReopenEncoding() string {
 // ConvertEncoding says "转换编码（下次保存生效）"
 // in the language the app shows.
 func ConvertEncoding() string {
-	return i18n.Say(func(l string) string { return In(l).ConvertEncoding() })
+	return Catalog.Say("convertEncoding", nil)
 }
 
 // ConvertEncoding says "转换编码（下次保存生效）"
@@ -531,7 +531,7 @@ func (msgs Messages) ConvertEncoding() string {
 // SaveEncoding says "保存编码：{encoding} · {shortcut} 写入文件"
 // in the language the app shows.
 func SaveEncoding(encoding string, shortcut string) string {
-	return i18n.Say(func(l string) string { return In(l).SaveEncoding(encoding, shortcut) })
+	return Catalog.Say("saveEncoding", map[string]any{"encoding": encoding, "shortcut": shortcut})
 }
 
 // SaveEncoding says "保存编码：{encoding} · {shortcut} 写入文件"
@@ -543,7 +543,7 @@ func (msgs Messages) SaveEncoding(encoding string, shortcut string) string {
 // OperationFailed says "操作未完成"
 // in the language the app shows.
 func OperationFailed() string {
-	return i18n.Say(func(l string) string { return In(l).OperationFailed() })
+	return Catalog.Say("operationFailed", nil)
 }
 
 // OperationFailed says "操作未完成"
@@ -555,7 +555,7 @@ func (msgs Messages) OperationFailed() string {
 // Ok says "确定"
 // in the language the app shows.
 func Ok() string {
-	return i18n.Say(func(l string) string { return In(l).Ok() })
+	return Catalog.Say("ok", nil)
 }
 
 // Ok says "确定"
@@ -567,7 +567,7 @@ func (msgs Messages) Ok() string {
 // UnsavedTitle says "未保存的修改"
 // in the language the app shows.
 func UnsavedTitle() string {
-	return i18n.Say(func(l string) string { return In(l).UnsavedTitle() })
+	return Catalog.Say("unsavedTitle", nil)
 }
 
 // UnsavedTitle says "未保存的修改"
@@ -579,7 +579,7 @@ func (msgs Messages) UnsavedTitle() string {
 // SaveChangesFor says "是否保存对 {name} 的修改？"
 // in the language the app shows.
 func SaveChangesFor(name string) string {
-	return i18n.Say(func(l string) string { return In(l).SaveChangesFor(name) })
+	return Catalog.Say("saveChangesFor", map[string]any{"name": name})
 }
 
 // SaveChangesFor says "是否保存对 {name} 的修改？"
@@ -591,7 +591,7 @@ func (msgs Messages) SaveChangesFor(name string) string {
 // Discard says "不保存"
 // in the language the app shows.
 func Discard() string {
-	return i18n.Say(func(l string) string { return In(l).Discard() })
+	return Catalog.Say("discard", nil)
 }
 
 // Discard says "不保存"
@@ -603,7 +603,7 @@ func (msgs Messages) Discard() string {
 // Cancel says "取消"
 // in the language the app shows.
 func Cancel() string {
-	return i18n.Say(func(l string) string { return In(l).Cancel() })
+	return Catalog.Say("cancel", nil)
 }
 
 // Cancel says "取消"
@@ -615,7 +615,7 @@ func (msgs Messages) Cancel() string {
 // OpenDialog says "打开文本文件"
 // in the language the app shows.
 func OpenDialog() string {
-	return i18n.Say(func(l string) string { return In(l).OpenDialog() })
+	return Catalog.Say("openDialog", nil)
 }
 
 // OpenDialog says "打开文本文件"
@@ -627,7 +627,7 @@ func (msgs Messages) OpenDialog() string {
 // TextFilesFilter says "文本文件"
 // in the language the app shows.
 func TextFilesFilter() string {
-	return i18n.Say(func(l string) string { return In(l).TextFilesFilter() })
+	return Catalog.Say("textFilesFilter", nil)
 }
 
 // TextFilesFilter says "文本文件"
@@ -639,7 +639,7 @@ func (msgs Messages) TextFilesFilter() string {
 // AllFilesFilter says "所有文件"
 // in the language the app shows.
 func AllFilesFilter() string {
-	return i18n.Say(func(l string) string { return In(l).AllFilesFilter() })
+	return Catalog.Say("allFilesFilter", nil)
 }
 
 // AllFilesFilter says "所有文件"
@@ -651,7 +651,7 @@ func (msgs Messages) AllFilesFilter() string {
 // Reading says "正在读取文件…"
 // in the language the app shows.
 func Reading() string {
-	return i18n.Say(func(l string) string { return In(l).Reading() })
+	return Catalog.Say("reading", nil)
 }
 
 // Reading says "正在读取文件…"
@@ -663,7 +663,7 @@ func (msgs Messages) Reading() string {
 // Opened says "已打开"
 // in the language the app shows.
 func Opened() string {
-	return i18n.Say(func(l string) string { return In(l).Opened() })
+	return Catalog.Say("opened", nil)
 }
 
 // Opened says "已打开"
@@ -675,7 +675,7 @@ func (msgs Messages) Opened() string {
 // EncodingGuess says "编码为推测结果；乱码时点击底部编码重新打开"
 // in the language the app shows.
 func EncodingGuess() string {
-	return i18n.Say(func(l string) string { return In(l).EncodingGuess() })
+	return Catalog.Say("encodingGuess", nil)
 }
 
 // EncodingGuess says "编码为推测结果；乱码时点击底部编码重新打开"
@@ -687,7 +687,7 @@ func (msgs Messages) EncodingGuess() string {
 // NoChanges says "没有需要保存的修改"
 // in the language the app shows.
 func NoChanges() string {
-	return i18n.Say(func(l string) string { return In(l).NoChanges() })
+	return Catalog.Say("noChanges", nil)
 }
 
 // NoChanges says "没有需要保存的修改"
@@ -699,7 +699,7 @@ func (msgs Messages) NoChanges() string {
 // UntitledFile says "未命名.txt"
 // in the language the app shows.
 func UntitledFile() string {
-	return i18n.Say(func(l string) string { return In(l).UntitledFile() })
+	return Catalog.Say("untitledFile", nil)
 }
 
 // UntitledFile says "未命名.txt"
@@ -711,7 +711,7 @@ func (msgs Messages) UntitledFile() string {
 // SaveDialog says "保存文本文件"
 // in the language the app shows.
 func SaveDialog() string {
-	return i18n.Say(func(l string) string { return In(l).SaveDialog() })
+	return Catalog.Say("saveDialog", nil)
 }
 
 // SaveDialog says "保存文本文件"
@@ -723,7 +723,7 @@ func (msgs Messages) SaveDialog() string {
 // Saving says "正在保存…"
 // in the language the app shows.
 func Saving() string {
-	return i18n.Say(func(l string) string { return In(l).Saving() })
+	return Catalog.Say("saving", nil)
 }
 
 // Saving says "正在保存…"
@@ -735,7 +735,7 @@ func (msgs Messages) Saving() string {
 // Saved says "已保存"
 // in the language the app shows.
 func Saved() string {
-	return i18n.Say(func(l string) string { return In(l).Saved() })
+	return Catalog.Say("saved", nil)
 }
 
 // Saved says "已保存"
@@ -747,7 +747,7 @@ func (msgs Messages) Saved() string {
 // Start says "打开或拖入文件开始查看"
 // in the language the app shows.
 func Start() string {
-	return i18n.Say(func(l string) string { return In(l).Start() })
+	return Catalog.Say("start", nil)
 }
 
 // Start says "打开或拖入文件开始查看"
@@ -759,7 +759,7 @@ func (msgs Messages) Start() string {
 // TextContent says "文本内容"
 // in the language the app shows.
 func TextContent() string {
-	return i18n.Say(func(l string) string { return In(l).TextContent() })
+	return Catalog.Say("textContent", nil)
 }
 
 // TextContent says "文本内容"
@@ -771,7 +771,7 @@ func (msgs Messages) TextContent() string {
 // Placeholder says "打开或拖入文本文件 · {shortcut}"
 // in the language the app shows.
 func Placeholder(shortcut string) string {
-	return i18n.Say(func(l string) string { return In(l).Placeholder(shortcut) })
+	return Catalog.Say("placeholder", map[string]any{"shortcut": shortcut})
 }
 
 // Placeholder says "打开或拖入文本文件 · {shortcut}"
@@ -783,7 +783,7 @@ func (msgs Messages) Placeholder(shortcut string) string {
 // AboutTitle says "关于 Text Viewer"
 // in the language the app shows.
 func AboutTitle() string {
-	return i18n.Say(func(l string) string { return In(l).AboutTitle() })
+	return Catalog.Say("aboutTitle", nil)
 }
 
 // AboutTitle says "关于 Text Viewer"
@@ -795,7 +795,7 @@ func (msgs Messages) AboutTitle() string {
 // Version says "版本：{version}"
 // in the language the app shows.
 func Version(version string) string {
-	return i18n.Say(func(l string) string { return In(l).Version(version) })
+	return Catalog.Say("version", map[string]any{"version": version})
 }
 
 // Version says "版本：{version}"
@@ -807,7 +807,7 @@ func (msgs Messages) Version(version string) string {
 // AboutDescription says "轻量的原生文本查看编辑器，支持行号、语法高亮、快速搜索与跳行，以及 GB2312 …"
 // in the language the app shows.
 func AboutDescription() string {
-	return i18n.Say(func(l string) string { return In(l).AboutDescription() })
+	return Catalog.Say("aboutDescription", nil)
 }
 
 // AboutDescription says "轻量的原生文本查看编辑器，支持行号、语法高亮、快速搜索与跳行，以及 GB2312 …"
@@ -819,7 +819,7 @@ func (msgs Messages) AboutDescription() string {
 // ProjectURL says "项目地址"
 // in the language the app shows.
 func ProjectURL() string {
-	return i18n.Say(func(l string) string { return In(l).ProjectURL() })
+	return Catalog.Say("projectURL", nil)
 }
 
 // ProjectURL says "项目地址"
@@ -831,7 +831,7 @@ func (msgs Messages) ProjectURL() string {
 // DesktopUI says "桌面界面："
 // in the language the app shows.
 func DesktopUI() string {
-	return i18n.Say(func(l string) string { return In(l).DesktopUI() })
+	return Catalog.Say("desktopUI", nil)
 }
 
 // DesktopUI says "桌面界面："
@@ -843,7 +843,7 @@ func (msgs Messages) DesktopUI() string {
 // License says "许可证：Apache License 2.0"
 // in the language the app shows.
 func License() string {
-	return i18n.Say(func(l string) string { return In(l).License() })
+	return Catalog.Say("license", nil)
 }
 
 // License says "许可证：Apache License 2.0"
@@ -855,7 +855,7 @@ func (msgs Messages) License() string {
 // Close says "关闭"
 // in the language the app shows.
 func Close() string {
-	return i18n.Say(func(l string) string { return In(l).Close() })
+	return Catalog.Say("close", nil)
 }
 
 // Close says "关闭"
@@ -867,7 +867,7 @@ func (msgs Messages) Close() string {
 // EncodingHelp says "打开时使用的编码，例如 GB2312、GBK、GB18030、Big5、UTF-16LE"
 // in the language the app shows.
 func EncodingHelp() string {
-	return i18n.Say(func(l string) string { return In(l).EncodingHelp() })
+	return Catalog.Say("encodingHelp", nil)
 }
 
 // EncodingHelp says "打开时使用的编码，例如 GB2312、GBK、GB18030、Big5、UTF-16LE"
@@ -879,7 +879,7 @@ func (msgs Messages) EncodingHelp() string {
 // Usage says "用法：text-viewer [-encoding 编码] [文件...]"
 // in the language the app shows.
 func Usage() string {
-	return i18n.Say(func(l string) string { return In(l).Usage() })
+	return Catalog.Say("usage", nil)
 }
 
 // Usage says "用法：text-viewer [-encoding 编码] [文件...]"
@@ -891,7 +891,7 @@ func (msgs Messages) Usage() string {
 // InvalidUTF8File says "文件不是有效的 UTF-8"
 // in the language the app shows.
 func InvalidUTF8File() string {
-	return i18n.Say(func(l string) string { return In(l).InvalidUTF8File() })
+	return Catalog.Say("invalidUTF8File", nil)
 }
 
 // InvalidUTF8File says "文件不是有效的 UTF-8"
@@ -903,7 +903,7 @@ func (msgs Messages) InvalidUTF8File() string {
 // UnsupportedEncoding says "不支持的编码：{encoding}"
 // in the language the app shows.
 func UnsupportedEncoding(encoding string) string {
-	return i18n.Say(func(l string) string { return In(l).UnsupportedEncoding(encoding) })
+	return Catalog.Say("unsupportedEncoding", map[string]any{"encoding": encoding})
 }
 
 // UnsupportedEncoding says "不支持的编码：{encoding}"
@@ -915,7 +915,7 @@ func (msgs Messages) UnsupportedEncoding(encoding string) string {
 // DecodeFailed says "无法以 {encoding} 解码"
 // in the language the app shows.
 func DecodeFailed(encoding string) string {
-	return i18n.Say(func(l string) string { return In(l).DecodeFailed(encoding) })
+	return Catalog.Say("decodeFailed", map[string]any{"encoding": encoding})
 }
 
 // DecodeFailed says "无法以 {encoding} 解码"
@@ -927,7 +927,7 @@ func (msgs Messages) DecodeFailed(encoding string) string {
 // InvalidEncodingBytes says "文件含有无效的 {encoding} 字节，请尝试其他编码"
 // in the language the app shows.
 func InvalidEncodingBytes(encoding string) string {
-	return i18n.Say(func(l string) string { return In(l).InvalidEncodingBytes(encoding) })
+	return Catalog.Say("invalidEncodingBytes", map[string]any{"encoding": encoding})
 }
 
 // InvalidEncodingBytes says "文件含有无效的 {encoding} 字节，请尝试其他编码"
@@ -939,7 +939,7 @@ func (msgs Messages) InvalidEncodingBytes(encoding string) string {
 // InvalidUTF8Text says "文本含有无效的 UTF-8"
 // in the language the app shows.
 func InvalidUTF8Text() string {
-	return i18n.Say(func(l string) string { return In(l).InvalidUTF8Text() })
+	return Catalog.Say("invalidUTF8Text", nil)
 }
 
 // InvalidUTF8Text says "文本含有无效的 UTF-8"
@@ -951,7 +951,7 @@ func (msgs Messages) InvalidUTF8Text() string {
 // Gb2312Punctuation says "GB2312 无法表示字符 · 或 —，可改用 GBK 或 UTF-8"
 // in the language the app shows.
 func Gb2312Punctuation() string {
-	return i18n.Say(func(l string) string { return In(l).Gb2312Punctuation() })
+	return Catalog.Say("gb2312Punctuation", nil)
 }
 
 // Gb2312Punctuation says "GB2312 无法表示字符 · 或 —，可改用 GBK 或 UTF-8"
@@ -963,7 +963,7 @@ func (msgs Messages) Gb2312Punctuation() string {
 // UnrepresentableCharacter says "{encoding} 无法表示字符 {character}（{codepoint}），请改用 UTF-8 或 GB18030"
 // in the language the app shows.
 func UnrepresentableCharacter(encoding string, character string, codepoint string) string {
-	return i18n.Say(func(l string) string { return In(l).UnrepresentableCharacter(encoding, character, codepoint) })
+	return Catalog.Say("unrepresentableCharacter", map[string]any{"encoding": encoding, "character": character, "codepoint": codepoint})
 }
 
 // UnrepresentableCharacter says "{encoding} 无法表示字符 {character}（{codepoint}），请改用 UTF-8 或 GB18030"
@@ -975,7 +975,7 @@ func (msgs Messages) UnrepresentableCharacter(encoding string, character string,
 // EncodeFailed says "无法转换为 {encoding}"
 // in the language the app shows.
 func EncodeFailed(encoding string) string {
-	return i18n.Say(func(l string) string { return In(l).EncodeFailed(encoding) })
+	return Catalog.Say("encodeFailed", map[string]any{"encoding": encoding})
 }
 
 // EncodeFailed says "无法转换为 {encoding}"
@@ -987,7 +987,7 @@ func (msgs Messages) EncodeFailed(encoding string) string {
 // OutsideGB2312 says "文本含有 GB2312 范围以外的字符，请改用 GBK、GB18030 或 UTF-8"
 // in the language the app shows.
 func OutsideGB2312() string {
-	return i18n.Say(func(l string) string { return In(l).OutsideGB2312() })
+	return Catalog.Say("outsideGB2312", nil)
 }
 
 // OutsideGB2312 says "文本含有 GB2312 范围以外的字符，请改用 GBK、GB18030 或 UTF-8"
@@ -999,7 +999,7 @@ func (msgs Messages) OutsideGB2312() string {
 // OddUTF16 says "{encoding} 字节数必须为偶数"
 // in the language the app shows.
 func OddUTF16(encoding string) string {
-	return i18n.Say(func(l string) string { return In(l).OddUTF16(encoding) })
+	return Catalog.Say("oddUTF16", map[string]any{"encoding": encoding})
 }
 
 // OddUTF16 says "{encoding} 字节数必须为偶数"
@@ -1011,7 +1011,7 @@ func (msgs Messages) OddUTF16(encoding string) string {
 // WrongBOM says "BOM 与 {encoding} 字节序不符"
 // in the language the app shows.
 func WrongBOM(encoding string) string {
-	return i18n.Say(func(l string) string { return In(l).WrongBOM(encoding) })
+	return Catalog.Say("wrongBOM", map[string]any{"encoding": encoding})
 }
 
 // WrongBOM says "BOM 与 {encoding} 字节序不符"
@@ -1023,7 +1023,7 @@ func (msgs Messages) WrongBOM(encoding string) string {
 // IncompleteSurrogate says "{encoding} 含有不完整的代理对"
 // in the language the app shows.
 func IncompleteSurrogate(encoding string) string {
-	return i18n.Say(func(l string) string { return In(l).IncompleteSurrogate(encoding) })
+	return Catalog.Say("incompleteSurrogate", map[string]any{"encoding": encoding})
 }
 
 // IncompleteSurrogate says "{encoding} 含有不完整的代理对"
@@ -1035,7 +1035,7 @@ func (msgs Messages) IncompleteSurrogate(encoding string) string {
 // InvalidSurrogate says "{encoding} 含有无效的代理对"
 // in the language the app shows.
 func InvalidSurrogate(encoding string) string {
-	return i18n.Say(func(l string) string { return In(l).InvalidSurrogate(encoding) })
+	return Catalog.Say("invalidSurrogate", map[string]any{"encoding": encoding})
 }
 
 // InvalidSurrogate says "{encoding} 含有无效的代理对"
@@ -1047,7 +1047,7 @@ func (msgs Messages) InvalidSurrogate(encoding string) string {
 // IsolatedSurrogate says "{encoding} 含有孤立的低代理项"
 // in the language the app shows.
 func IsolatedSurrogate(encoding string) string {
-	return i18n.Say(func(l string) string { return In(l).IsolatedSurrogate(encoding) })
+	return Catalog.Say("isolatedSurrogate", map[string]any{"encoding": encoding})
 }
 
 // IsolatedSurrogate says "{encoding} 含有孤立的低代理项"
@@ -1059,7 +1059,7 @@ func (msgs Messages) IsolatedSurrogate(encoding string) string {
 // InvalidGB2312Byte says "第 {offset} 个字节不属于 GB2312"
 // in the language the app shows.
 func InvalidGB2312Byte(offset string) string {
-	return i18n.Say(func(l string) string { return In(l).InvalidGB2312Byte(offset) })
+	return Catalog.Say("invalidGB2312Byte", map[string]any{"offset": offset})
 }
 
 // InvalidGB2312Byte says "第 {offset} 个字节不属于 GB2312"
@@ -1071,7 +1071,7 @@ func (msgs Messages) InvalidGB2312Byte(offset string) string {
 // UnknownEncoding says "无法识别文本编码，请在编码菜单中指定编码后重新打开"
 // in the language the app shows.
 func UnknownEncoding() string {
-	return i18n.Say(func(l string) string { return In(l).UnknownEncoding() })
+	return Catalog.Say("unknownEncoding", nil)
 }
 
 // UnknownEncoding says "无法识别文本编码，请在编码菜单中指定编码后重新打开"
@@ -1083,7 +1083,7 @@ func (msgs Messages) UnknownEncoding() string {
 // SelectRegularFile says "请选择普通文本文件"
 // in the language the app shows.
 func SelectRegularFile() string {
-	return i18n.Say(func(l string) string { return In(l).SelectRegularFile() })
+	return Catalog.Say("selectRegularFile", nil)
 }
 
 // SelectRegularFile says "请选择普通文本文件"
@@ -1095,7 +1095,7 @@ func (msgs Messages) SelectRegularFile() string {
 // FileTooLarge says "文件过大，无法打开（{size}）；上限为 {limit}"
 // in the language the app shows.
 func FileTooLarge(size string, limit string) string {
-	return i18n.Say(func(l string) string { return In(l).FileTooLarge(size, limit) })
+	return Catalog.Say("fileTooLarge", map[string]any{"size": size, "limit": limit})
 }
 
 // FileTooLarge says "文件过大，无法打开（{size}）；上限为 {limit}"
@@ -1107,7 +1107,7 @@ func (msgs Messages) FileTooLarge(size string, limit string) string {
 // LargeFile says "大文件"
 // in the language the app shows.
 func LargeFile() string {
-	return i18n.Say(func(l string) string { return In(l).LargeFile() })
+	return Catalog.Say("largeFile", nil)
 }
 
 // LargeFile says "大文件"
@@ -1119,7 +1119,7 @@ func (msgs Messages) LargeFile() string {
 // LargeFileOpened says "大文件：已按纯文本打开以保持流畅"
 // in the language the app shows.
 func LargeFileOpened() string {
-	return i18n.Say(func(l string) string { return In(l).LargeFileOpened() })
+	return Catalog.Say("largeFileOpened", nil)
 }
 
 // LargeFileOpened says "大文件：已按纯文本打开以保持流畅"
@@ -1131,7 +1131,7 @@ func (msgs Messages) LargeFileOpened() string {
 // LargeFileTooltip says "超过 {size} 的文件以纯文本打开，并且不保留额外的完整副本以节省内存"
 // in the language the app shows.
 func LargeFileTooltip(size string) string {
-	return i18n.Say(func(l string) string { return In(l).LargeFileTooltip(size) })
+	return Catalog.Say("largeFileTooltip", map[string]any{"size": size})
 }
 
 // LargeFileTooltip says "超过 {size} 的文件以纯文本打开，并且不保留额外的完整副本以节省内存"
@@ -1143,7 +1143,7 @@ func (msgs Messages) LargeFileTooltip(size string) string {
 // FileDeleted says "文件已被删除，请另存为"
 // in the language the app shows.
 func FileDeleted() string {
-	return i18n.Say(func(l string) string { return In(l).FileDeleted() })
+	return Catalog.Say("fileDeleted", nil)
 }
 
 // FileDeleted says "文件已被删除，请另存为"
@@ -1155,7 +1155,7 @@ func (msgs Messages) FileDeleted() string {
 // NotRegularTarget says "保存目标不是普通文件"
 // in the language the app shows.
 func NotRegularTarget() string {
-	return i18n.Say(func(l string) string { return In(l).NotRegularTarget() })
+	return Catalog.Say("notRegularTarget", nil)
 }
 
 // NotRegularTarget says "保存目标不是普通文件"
@@ -1167,7 +1167,7 @@ func (msgs Messages) NotRegularTarget() string {
 // ExternalChange says "文件已被其他程序修改，请重新打开或另存为"
 // in the language the app shows.
 func ExternalChange() string {
-	return i18n.Say(func(l string) string { return In(l).ExternalChange() })
+	return Catalog.Say("externalChange", nil)
 }
 
 // ExternalChange says "文件已被其他程序修改，请重新打开或另存为"
@@ -1179,7 +1179,7 @@ func (msgs Messages) ExternalChange() string {
 // FileReadOnly says "文件为只读，请另存为"
 // in the language the app shows.
 func FileReadOnly() string {
-	return i18n.Say(func(l string) string { return In(l).FileReadOnly() })
+	return Catalog.Say("fileReadOnly", nil)
 }
 
 // FileReadOnly says "文件为只读，请另存为"
@@ -1191,7 +1191,7 @@ func (msgs Messages) FileReadOnly() string {
 // FileAlreadyOpen says "文件已在其他标签页打开：{path}"
 // in the language the app shows.
 func FileAlreadyOpen(path string) string {
-	return i18n.Say(func(l string) string { return In(l).FileAlreadyOpen(path) })
+	return Catalog.Say("fileAlreadyOpen", map[string]any{"path": path})
 }
 
 // FileAlreadyOpen says "文件已在其他标签页打开：{path}"
