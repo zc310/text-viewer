@@ -31,6 +31,7 @@ type app struct {
 	editor       ui.Element
 	allowClose   bool
 	pendingOpens []openRequest
+	opening      string
 	selection    uint64
 }
 

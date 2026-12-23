@@ -199,11 +199,36 @@ func (a *app) confirmCloseAll(done func()) {
 
 func (a *app) openPaths(paths []string) {
 	for _, path := range paths {
-		if path != "" {
+		if path != "" && !a.isOpening(path) {
 			a.pendingOpens = append(a.pendingOpens, openRequest{path: path, encoding: a.openEncoding.Peek()})
 		}
 	}
 	a.startNextOpen()
+}
+
+// isOpening reports whether path is already queued or being read. MyGo also
+// reports forwarded files whose extension is registered, so the same path can
+// arrive both from OnSecondInstance and OnOpenFile.
+func (a *app) isOpening(path string) bool {
+	if a.opening != "" && sameOpenPath(a.opening, path) {
+		return true
+	}
+	for _, req := range a.pendingOpens {
+		if sameOpenPath(req.path, path) {
+			return true
+		}
+	}
+	return false
+}
+
+func sameOpenPath(first, second string) bool {
+	if abs, err := filepath.Abs(first); err == nil {
+		first = abs
+	}
+	if abs, err := filepath.Abs(second); err == nil {
+		second = abs
+	}
+	return samePath(first, second)
 }
 
 // Opens are serialized with saves and reloads. OS open-file events and file
@@ -214,6 +239,7 @@ func (a *app) startNextOpen() {
 	}
 	req := a.pendingOpens[0]
 	a.pendingOpens = a.pendingOpens[1:]
+	a.opening = req.path
 	if d := a.doc.Peek(); d.path == "" && d.modified() {
 		a.addDocumentIfMissing(d)
 	}
@@ -230,6 +256,7 @@ func (a *app) startNextOpen() {
 	go func() {
 		d, loaded, err := openFileOrDocument(req, existing)
 		post(func() {
+			a.opening = ""
 			a.busy.Set(false)
 			if err != nil {
 				a.showError(err)

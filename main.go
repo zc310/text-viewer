@@ -4,6 +4,9 @@ import (
 	"flag"
 	"fmt"
 	"log"
+	"net/url"
+	"path/filepath"
+	"runtime"
 	"strings"
 
 	"github.com/egoist/mygo"
@@ -38,13 +41,14 @@ func main() {
 	var earlyFiles []string
 	// A later launch hands its files to this instance, which MyGo passes to
 	// OnOpenFile next; bring the window forward for it.
-	mygo.App.OnSecondInstance(func(_ []string, _ string) {
+	mygo.App.OnSecondInstance(func(args []string, workingDir string) {
 		if a == nil || a.win == nil {
 			return
 		}
 		a.win.Restore()
 		a.win.Show()
 		mygo.App.Focus()
+		a.openPaths(forwardedFiles(args, workingDir))
 	})
 	// MyGo can deliver launch-time file associations before WhenReady.
 	mygo.App.OnOpenFile(func(path string) {
@@ -89,13 +93,56 @@ func main() {
 		a.win.OnFileDrop(func(e *mygo.FileDropEvent) {
 			a.openPaths(e.Paths)
 		})
-		a.openPaths(flag.Args())
+		a.openPaths(filePaths(flag.Args(), ""))
 		a.openPaths(earlyFiles)
 		earlyFiles = nil
 	})
 	if err := mygo.App.Run(); err != nil {
 		log.Fatal(err)
 	}
+}
+
+// forwardedFiles returns the files in the command line of another launch.
+// MyGo's OnOpenFile only reports extensions registered with the file manager,
+// so opening a file of another type in the running window would otherwise be
+// dropped even though the first launch opens it from the command line.
+func forwardedFiles(args []string, workingDir string) []string {
+	for i := 0; i < len(args); i++ {
+		arg := args[i]
+		switch {
+		case arg == "--":
+			return filePaths(args[i+1:], workingDir)
+		case arg == "-encoding" || arg == "--encoding":
+			i++
+		case strings.HasPrefix(arg, "-encoding="), strings.HasPrefix(arg, "--encoding="):
+		case strings.HasPrefix(arg, "-") && arg != "-":
+			// Unknown flags belong to the launching process's parser.
+		default:
+			return filePaths(args[i:], workingDir)
+		}
+	}
+	return nil
+}
+
+func filePaths(args []string, workingDir string) []string {
+	var paths []string
+	for _, arg := range args {
+		if arg == "" {
+			continue
+		}
+		path := arg
+		if u, err := url.Parse(arg); err == nil && u.Scheme == "file" {
+			path = filepath.FromSlash(u.Path)
+			if runtime.GOOS == "windows" {
+				path = strings.TrimPrefix(path, `\`)
+			}
+		}
+		if !filepath.IsAbs(path) && workingDir != "" {
+			path = filepath.Join(workingDir, path)
+		}
+		paths = append(paths, path)
+	}
+	return paths
 }
 
 func parseEncoding(name string) (textEncoding, bool) {
