@@ -9,6 +9,7 @@ import (
 
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/apptest"
+	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/egoist/mygo/ui/editor"
 )
@@ -337,6 +338,26 @@ func TestOpeningDoesNotOverrideTabChosenDuringRead(t *testing.T) {
 	finishTask(t, a, tt)
 	if len(a.documents.Peek()) != 3 || a.doc.Peek() != first {
 		t.Fatal("opening a file overrode the tab chosen during the read")
+	}
+}
+
+func TestLongFileNamesTruncateOnOneLine(t *testing.T) {
+	long := strings.Repeat("W", 200) + ".txt"
+	var tabLabel, shortLabel, pathLabel ui.Element
+	tt := ui.NewTester(func() {
+		ui.Column().Style(s.Width(400), s.Gap(4)).Children(func() {
+			tabLabel = ui.Text(long).Style(tabTextStyle)
+			shortLabel = ui.Text("short.txt").Style(tabTextStyle)
+			ui.Box().Style(s.Width(180)).Children(func() {
+				pathLabel = ui.Text("/tmp/" + long).Style(pathStyle)
+			})
+		})
+	}, 400, 200)
+	tt.Frame()
+	tabCut, shortCut, pathCut := tabLabel.Truncated(), shortLabel.Truncated(), pathLabel.Truncated()
+	tt.Frame()
+	if !tabCut.Get() || shortCut.Get() || !pathCut.Get() {
+		t.Fatalf("long labels should be cut: tab=%v short=%v path=%v", tabCut.Get(), shortCut.Get(), pathCut.Get())
 	}
 }
 

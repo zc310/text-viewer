@@ -52,8 +52,8 @@ var (
 	barStyle = s.Of(s.Gap(8), s.Padding(6, 12), s.Align(s.Center),
 		s.NoShrink(true), s.BorderWidth(1), s.BorderColor(s.Palette.Border))
 	mutedStyle  = s.Of(s.FontSize(12), s.TextColor(s.Palette.TextMuted))
-	statusStyle = s.Of(mutedStyle, s.NoWrap(true), s.MaxLines(1), s.Ellipsis("…"))
-	pathStyle   = s.Of(s.FontSize(12), s.NoWrap(true), s.MaxLines(1), s.Ellipsis("…"))
+	statusStyle = s.Of(mutedStyle, s.SingleLine(true), s.Ellipsis("…"))
+	pathStyle   = s.Of(s.FontSize(12), s.SingleLine(true), s.Ellipsis("…"))
 )
 
 // toolbarLabelsWidth is where the toolbar's buttons have room for their

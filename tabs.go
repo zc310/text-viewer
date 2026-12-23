@@ -11,6 +11,10 @@ import (
 	"github.com/egoist/mygo/ui"
 )
 
+// SingleLine cuts long names with an ellipsis; NoWrap with MaxLines would
+// draw past the tab and overlap its neighbors.
+var tabTextStyle = s.Of(s.MaxWidth(220), s.SingleLine(true))
+
 type openRequest struct {
 	path     string
 	encoding textEncoding
@@ -85,7 +89,7 @@ func (a *app) drawTabs() {
 								}).
 								Children(func() {
 									ui.Text(func() string { return a.tabLabel(d) }).
-										Style(s.MaxWidth(220), s.NoWrap(true), s.MaxLines(1))
+										Style(tabTextStyle)
 								})
 							ui.Watch(func() bool { return a.doc.Get() == d }, func(active, _ bool) {
 								if active {
